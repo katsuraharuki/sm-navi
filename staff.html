@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>館の方へ｜シーモール下関</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Shippori+Mincho+B1:wght@600;700&display=swap">
+<link rel="stylesheet" href="staff.css">
+</head>
+<body>
+<header><a href="index.html">シーモール下関</a><span>非公式デモ</span><a href="index.html">館内ナビへ戻る</a></header>
+<main>
+<h1>館の方へ</h1>
+<p>シーモール下関の入口から目的のお店まで、目印と曲がり角をスマートフォンで確認できる館内ナビの見本です。</p>
+<div class="features">
+<section><h2>入口からの道案内</h2><p>入口を選ぶか、目の前のお店を入力して出発します。階を移動するときは、エレベーターを使う経路も選べます。</p><a id="trial" href="index.html">正面玄関から試す →</a></section>
+<section><h2>複数のお店を巡る</h2><p>行きたいお店を保存すると、出発地点から近い順に巡るコースを作れます。次の目的地までの道順も続けて見られます。</p><a href="index.html#shop">お店を探す →</a></section>
+<section><h2>よくある質問</h2><p>施設の利用案内や、お探しの商品を扱うお店を表示します。「館の方」タブで、このブラウザ内の未回答の質問に答えを追加できます。</p><a href="faq/index.html">インフォメーションを開く →</a></section>
+<section><h2>避難誘導の確認</h2><p>スタッフ向けに、館内放送や現場責任者の指示を確認するときの要点をまとめました。</p><a href="evac/index.html">スタッフ用の案内へ →</a></section>
+</div>
+<section id="qr">
+<h2>入口別のQRコード</h2>
+<div class="controls">
+<p>館内ナビの公開先を入力すると、読み取った入口が現在地になるQRコードを作成できます。端末内で試す場合は、下の入口名から開いてください。</p>
+<form id="urlForm"><label for="base">公開先のURL</label><div class="row"><input id="base" type="url" required placeholder="https://example.jp/seamall/" autocomplete="off"><button>QRを作成</button></div></form>
+<p role="status" id="message"></p>
+<button type="button" id="print" hidden>QRを印刷</button></div>
+<div class="qrGrid" id="grid"></div>
+</section>
+<section><h2>導入前の現地確認</h2><p>館内図と道順は公式フロアマップをもとにした目安です。店舗入口・通路・段差・昇降機の階ごとの対応を現地で確認してから、各入口のQRを掲示してください。お店が入れ替わった際は区画と通路のデータを更新し、入口から各店への経路を再確認します。</p>
+<a href="https://www.seamall.jp/shopguide/">シーモール公式ショップガイド ↗</a></section>
+</main>
+<script src="mapdata.js"></script>
+<script src="staff-qr.min.js"></script>
+<script src="staff.js"></script>
+</body>
+</html>

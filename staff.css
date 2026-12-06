@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+:root{--accent:#006f86;--ink:#163944;--muted:#516b72;--border:#d6e3e7}
+body{margin:0;font:15px/1.85 "BIZ UDPGothic",sans-serif;color:var(--ink)}
+main,header{width:min(100% - 36px,960px);margin:auto}
+header{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);padding:18px 0}
+header a:first-child,h1,h2{font-family:"Shippori Mincho B1",serif;font-weight:700}
+header a:first-child{font-size:19px;color:var(--ink);text-decoration:none}
+header span{font-size:11px;color:var(--muted)}
+header a:last-child{margin-left:auto;font-size:12px}
+h1{font-size:clamp(30px,5vw,42px);margin:32px 0 8px}
+h2{font-size:22px;line-height:1.5;margin:0 0 12px}
+section{border-top:1px solid var(--border);padding:26px 0}
+p{margin:0 0 16px;max-width:52em}
+a{color:var(--accent);text-underline-offset:4px}
+.features,.qrGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-top:24px}
+.features section{display:flex;flex-direction:column}
+.features a{margin-top:auto}
+button,input{font:inherit;padding:10px 16px;border:1px solid var(--accent);border-radius:8px}
+button{background:var(--accent);color:white;cursor:pointer;font-size:14px}
+input{min-width:0;flex:1;font-size:16px}
+.row{display:flex;gap:8px;margin-top:4px}
+#message{font-size:13px;color:#9f3e18;margin:8px 0}
+.qrGrid{margin-top:12px;gap:12px}
+article{border:1px solid var(--border);padding:18px;break-inside:avoid;text-align:center;border-radius:12px;overflow-wrap:anywhere}
+article a{font-weight:bold}
+article div{margin:14px auto;width:173px;height:173px}
+article img,article canvas{width:100%!important;height:100%!important}
+code{font-size:11px;line-height:1.4;color:var(--muted);display:block}
+.notice{background:#edf7f9;border-left:4px solid var(--accent);padding:16px}
+@media(max-width:610px){.features,.qrGrid{grid-template-columns:1fr}header{gap:6px}header a:first-child{font-size:16px}header a:last-child{font-size:11px}.row button{padding:8px 10px}}
+@media print{@page{size:A4;margin:10mm}header,main>*:not(#qr),.controls{display:none}#qr{padding:0;border:0}.qrGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm}article{padding:3mm}article div{width:41mm;height:41mm}}
