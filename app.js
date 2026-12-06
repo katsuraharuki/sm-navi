@@ -710,6 +710,11 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function floorLabel(f) { return typeof f === 'number' ? (f === -1 ? 'BF' : f + 'F') : f; }
 
+  var destinationName = document.body.dataset.destination;
+  var fixedDestination = destinationName && stores.find(function (s) {
+    return s.name === destinationName;
+  });
+
   function readUrl() {
     var q = new URLSearchParams(location.search);
     var remembered = Nav.location.get();
@@ -724,6 +729,11 @@
       state.from && !startById[state.from] && fc != null && isFinite(fc)
         ? fc
         : null;
+    state.stepFree = q.get("stepfree") === "1";
+    if (fixedDestination) {
+      state.to = fixedDestination.id;
+      return;
+    }
     var to = q.get('to');
     var target = storeById[q.get('dest')];
     if (target && target.name === to) to = target.id;
@@ -735,7 +745,6 @@
       if (hit) state.to = hit.id;
     }
     state.originLeg = Math.max(0, parseInt(q.get("originleg"), 10) || 0);
-    state.stepFree = q.get("stepfree") === "1";
     var cs = (q.get("course") || "")
       .split(",")
       .filter(function (id, i, a) {
@@ -763,7 +772,7 @@
     if (state.course) {
       q.set("course", state.course.join(","));
       q.set("leg", String(state.cl));
-    } else if (state.to) q.set("to", storeById[state.to].name);
+    } else if (state.to && !fixedDestination) q.set("to", storeById[state.to].name);
     if (state.stepFree) q.set("stepfree", "1");
     var s = q.toString();
     try {
@@ -920,7 +929,7 @@
   function destHead(d) {
     return '<div class="dest"><span class="dest-pin" aria-hidden="true"></span><div class="dest-body"><p class="dest-label">行き先</p>' +
       '<p class="dest-name">' + esc(d.name) + '</p><p class="dest-meta">' + esc(floorLabel(d.floor)) + '・' + esc(d.cat) + '</p></div>' +
-      '<button class="link" id="change-to">変える</button></div>';
+      (fixedDestination ? '' : '<button class="link" id="change-to">変える</button>') + '</div>';
   }
   function bindDestHead() { var b = $('change-to'); if (b) b.addEventListener('click', function () { state.to = null; state.course = null; writeUrl(); compute(); render(); setTimeout(function () { $('q').focus(); }, 0); }); }
 
@@ -994,7 +1003,7 @@
       (state.idx === cs.length - 1
         ? last
           ? '<button id="again" class="btn primary">' +
-            (co ? "コースを終える" : "ほかの店を探す") +
+            (fixedDestination ? "出発地点を選び直す" : co ? "コースを終える" : "ほかの店を探す") +
             "</button>"
           : '<button id="next-stop" class="btn primary">次の店へ →</button>'
         : '<button id="next" class="btn primary">' +
@@ -1051,6 +1060,12 @@
       });
     if ($("again"))
       $("again").addEventListener("click", function () {
+        if (fixedDestination) {
+          state.locating = true;
+          render();
+          window.scrollTo(0, 0);
+          return;
+        }
         state.course = null;
         state.to = null;
         writeUrl();
@@ -1350,6 +1365,10 @@
     readUrl();
     compute();
     var input = $('q');
+    if (!input) {
+      render();
+      return;
+    }
     input.addEventListener("input", function () {
       state.q = input.value.trim();
       if (state.q && state.to) {
